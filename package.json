@@ -1,0 +1,48 @@
+{
+  "name": "timeline-reel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite-node scripts/prerender.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "inspect": "vite-node scripts/inspect.ts",
+    "preview": "vite preview --host 127.0.0.1 --port 5198",
+    "wifi": "node scripts/serve-wifi.mjs",
+    "e2e": "node test/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@mediabunny/aac-encoder": "^1.66.8",
+    "class-variance-authority": "^0.7.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.96.0",
+    "mediabunny": "^1.66.8",
+    "radix-ui": "^1.10.0",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "three": "^0.188.0",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

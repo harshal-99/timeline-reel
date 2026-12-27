@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+# never commit anyone's location history
+*imeline*.json
+private/

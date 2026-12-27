@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* One dark theme, taken from the video itself: night-side navy and the route's road-marking orange. */
+:root {
+  --radius: 0.7rem;
+  --background: #070b18;
+  --foreground: #eef1fb;
+  --card: #0e1428;
+  --card-foreground: #eef1fb;
+  --popover: #131a33;
+  --popover-foreground: #eef1fb;
+  --primary: #fdb52b;
+  --primary-foreground: #1b1404;
+  --secondary: #1b2443;
+  --secondary-foreground: #eef1fb;
+  --muted: #151c36;
+  --muted-foreground: #a0abcf;
+  --accent: #202a4e;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8f7d;
+  --border: #26305299;
+  --input: #35426f;
+  --ring: #fdb52b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  button:not(:disabled), [role='button'], summary { cursor: pointer; }
+}
+
+/* fingers need bigger targets than a mouse does */
+@media (pointer: coarse) {
+  [data-slot='button'], [data-slot='select-trigger'], [data-slot='input'], [data-slot='tabs-trigger'], [data-slot='popover-trigger'] { min-height: 2.75rem; }
+  [data-slot='button'][data-size^='icon'], [data-slot='tooltip-trigger'] { min-width: 2.5rem; }
+  [data-slot='tabs-list'] { height: auto !important; }
+  [data-slot='slider-thumb'] { width: 1.4rem; height: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* on upright phones a small preview is pinned to the top: keep whatever is scrolled to or focused out from under it */
+@media (max-width: 767px) and (orientation: portrait) { :root:has([data-preview]) { scroll-padding-top: calc(max(30svh, 13rem) + 2.5rem); } }
+
+@utility display {
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  text-wrap: balance;
+}

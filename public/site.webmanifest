@@ -1,0 +1,21 @@
+{
+  "name": "Timeline Reel",
+  "short_name": "Timeline Reel",
+  "description": "Turn your Google Maps Timeline into a travel video, on your own device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
