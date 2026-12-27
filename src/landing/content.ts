@@ -21,8 +21,8 @@ export const TRIPS: { route: string; dates: string; legs: [Stop, Stop, Mode][] }
 ];
 
 export const EXPORT_STEPS = {
-  iphone: ['Open Google Maps and tap your profile picture.', 'Go to Settings, then Personal content.', 'Tap Export Timeline data and save the file.'],
-  android: ['Open your phone’s Settings, then Location.', 'Tap Location services, then Timeline.', 'Tap Export Timeline data and save the file.'],
+  iphone: ['Open Google Maps and tap your profile picture.', 'Go to Settings, then Location & Privacy.', 'Tap Export Timeline data, then Save to Files. It’s called location-history.json.'],
+  android: ['Open your phone’s Settings, then Location.', 'Tap Location services, then Timeline.', 'Tap Export Timeline data, then Continue, and save Timeline.json.'],
 };
 
 export const PRIVACY = [
@@ -35,7 +35,7 @@ export const PRIVACY = [
 
 export const FAQ = [
   { q: 'Is my location history uploaded anywhere?', a: 'No. Your Timeline file is read and turned into a video inside your browser. The page downloads satellite imagery for the areas in your video, and counts visits and videos made without recording anything from your file.' },
-  { q: 'Which Timeline files work?', a: 'The Timeline.json file exported from an iPhone or Android phone, and the older Semantic Location History files from Google Takeout.' },
+  { q: 'Which Timeline files work?', a: 'The file exported from an iPhone (location-history.json) or Android phone (Timeline.json), and the older Semantic Location History files from Google Takeout.' },
   { q: 'What if it gets a trip wrong?', a: 'You can edit every trip before making the video. Change the places, dates and transport, add or remove stops, or add a trip your phone missed.' },
   { q: 'What do I get at the end?', a: 'An upright 1080 by 1920 MP4 at 60 frames a second, with or without music. That is the shape Instagram Reels, YouTube Shorts and TikTok use.' },
   { q: 'Which browsers can make the video?', a: 'Up-to-date versions of Chrome, Edge and Safari. A recent computer takes about as long as the video lasts; older devices take longer.' },

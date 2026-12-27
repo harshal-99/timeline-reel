@@ -98,7 +98,7 @@ function models() {
   return { car, bus, train, flight: plane, ferry: car, walk: car } as Record<Mode, THREE.Group>;
 }
 
-export type Scene = { setScroll: (t: number) => void; setTrips: (on: boolean[]) => void; setPaused: (p: boolean) => void; dispose: () => void };
+export type Scene = { setScroll: (t: number) => void; setTrips: (on: boolean[]) => void; setPaused: (p: boolean) => void; setHidden: (h: boolean) => void; dispose: () => void };
 type Opt = { canvas: HTMLCanvasElement; labels: Record<Stop, HTMLElement | null>; still: boolean; base: string };
 
 export function createScene({ canvas, labels, still, base }: Opt): Scene {
@@ -169,7 +169,7 @@ export function createScene({ canvas, labels, still, base }: Opt): Scene {
   cam.add(phone);
 
   // ---- state
-  let target = 0, t = 0, paused = still, clock = 0, last = 0, raf = 0, W = 1, H = 1, wide = true, playing = false;
+  let target = 0, t = 0, hidden = false, paused = still, clock = 0, last = 0, raf = 0, W = 1, H = 1, wide = true, playing = false;
   let on = TRIPS.map(() => true);
   const mouse = new THREE.Vector2(), lean = new THREE.Vector2();
   const resize = () => {
@@ -253,7 +253,7 @@ export function createScene({ canvas, labels, still, base }: Opt): Scene {
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (dead || (paused && !dirty && Math.abs(target - t) < 1e-4 && mouse.distanceTo(lean) < 1e-3)) return;
+    if (dead || hidden || (paused && !dirty && Math.abs(target - t) < 1e-4 && mouse.distanceTo(lean) < 1e-3)) return;
     dirty = false; render(dt);
   };
   raf = requestAnimationFrame(loop);
@@ -262,6 +262,7 @@ export function createScene({ canvas, labels, still, base }: Opt): Scene {
     setScroll: (x) => { target = x; dirty = true; },
     setTrips: (x) => { on = x; clock = 0; dirty = true; },
     setPaused: (p) => { paused = p; dirty = true; },
+    setHidden: (h) => { if (h !== hidden) { hidden = h; dirty = true; } }, // nothing to draw while the page covers it
     dispose: () => {
       dead = true; cancelAnimationFrame(raf); watch.disconnect(); removeEventListener('pointermove', move); film.pause(); film.removeAttribute('src'); film.load();
       scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); for (const x of [m.material].flat()) x?.dispose(); });

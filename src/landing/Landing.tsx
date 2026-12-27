@@ -12,7 +12,7 @@ type Props = { busy: boolean; error: string; onFile: (f: File) => void; onSample
 
 export function Landing({ busy, error, onFile, onSample }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null), labels = useRef({} as Record<Stop, HTMLElement | null>), scene = useRef<Scene | null>(null);
-  const stages = useRef<(HTMLElement | null)[]>([]), input = useRef<HTMLInputElement>(null);
+  const stages = useRef<(HTMLElement | null)[]>([]), panel = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
   const [on, setOn] = useState(() => TRIPS.map(() => true)), [paused, setPaused] = useState(false), [over, setOver] = useState(false), [flat, setFlat] = useState(false);
 
   useEffect(() => {
@@ -25,6 +25,7 @@ export function Landing({ busy, error, onFile, onSample }: Props) {
       let t = 0;
       for (let i = 0; i < c.length - 1; i++) if (mid > c[i]) t = i + Math.min(1, (mid - c[i]) / (c[i + 1] - c[i]));
       scene.current?.setScroll(t);
+      const p = panel.current!.getBoundingClientRect(); scene.current?.setHidden(p.top <= 0 && p.bottom >= innerHeight);
     };
     void import('./scene').then(({ createScene }) => {
       if (dead || !canvas.current) return;
@@ -58,7 +59,8 @@ export function Landing({ busy, error, onFile, onSample }: Props) {
   );
   // text beside the scene on wide screens, under it on narrow ones
   const step = 'relative z-10 mx-auto flex min-h-svh w-full max-w-[1500px] items-end px-5 pt-[44svh] pb-20 sm:px-8 md:items-center md:py-20 lg:px-14';
-  const card = 'w-full rounded-2xl border bg-background/80 p-6 backdrop-blur-md md:w-[46%] md:max-w-[34rem] md:p-8';
+  // no backdrop blur anywhere over the live globe: Chrome sometimes drops the whole page for a frame, which looks like flashing
+  const card = 'w-full rounded-2xl border bg-background/90 p-6 md:w-[46%] md:max-w-[34rem] md:p-8';
 
   return (
     <div className="relative overflow-x-clip">
@@ -92,7 +94,7 @@ export function Landing({ busy, error, onFile, onSample }: Props) {
           <section ref={stage(1)} aria-labelledby="s1" className={step}>
             <div className={card}>
               <h2 id="s1" className="display text-4xl md:text-5xl">1. Export your timeline</h2>
-              <p className="mt-4 text-foreground/85">Your phone keeps a record of where you’ve been. Save it as a file called Timeline.json.</p>
+              <p className="mt-4 text-foreground/85">Your phone keeps a record of where you’ve been. You can save it as a file.</p>
               <Tabs defaultValue="iphone" className="mt-5">
                 <TabsList><TabsTrigger value="iphone">iPhone</TabsTrigger><TabsTrigger value="android">Android</TabsTrigger></TabsList>
                 {(['iphone', 'android'] as const).map((k) => (
@@ -135,7 +137,7 @@ export function Landing({ busy, error, onFile, onSample }: Props) {
           </section>
         </div>
 
-        <div className="relative z-10 border-t bg-background/92 backdrop-blur-xl">
+        <div ref={panel} className="relative z-10 border-t bg-background">
           <section aria-labelledby="privacy" className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 md:py-28 lg:px-14">
             <h2 id="privacy" className="display max-w-[16ch] text-5xl md:text-7xl">Your history stays with you</h2>
             <dl className="mt-12 grid gap-x-14 gap-y-9 md:grid-cols-2">
@@ -162,7 +164,7 @@ export function Landing({ busy, error, onFile, onSample }: Props) {
         <p className="mx-auto max-w-[90ch] text-center">Imagery: NASA Blue Marble; <a className="underline" href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017. Place names: GeoNames. Not affiliated with Google.</p>
       </footer>
 
-      {!flat ? <Button variant="outline" size="icon-lg" className="fixed right-4 bottom-4 z-30 max-md:top-20 max-md:bottom-auto bg-background/80 backdrop-blur" aria-label={paused ? 'Play animation' : 'Pause animation'} onClick={() => { scene.current?.setPaused(!paused); setPaused(!paused); }}>{paused ? <Play /> : <Pause />}</Button> : null}
+      {!flat ? <Button variant="outline" size="icon-lg" className="fixed right-4 bottom-4 z-30 max-md:top-20 max-md:bottom-auto bg-background/85" aria-label={paused ? 'Play animation' : 'Pause animation'} onClick={() => { scene.current?.setPaused(!paused); setPaused(!paused); }}>{paused ? <Play /> : <Pause />}</Button> : null}
       {over ? <div className="fixed inset-0 z-50 grid place-items-center border-4 border-dashed border-primary bg-background/85"><p className="display text-center text-5xl">Drop it to open it here.<br /><span className="font-sans text-xl font-normal tracking-normal text-foreground/80" style={{ fontStretch: '100%' }}>It stays on this device.</span></p></div> : null}
     </div>
   );

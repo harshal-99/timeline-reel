@@ -211,7 +211,7 @@ export const Preview: React.FC<{ project: Project; jump: Jump | null; onExportin
           : job ? `${small && job.eta ? `${job.eta}. ` : ''}Keep this page open. You can watch it when it’s done.`
           : made ? 'Your video is ready.'
           : loading ? `Loading satellite images, ${Math.round((load.done / load.total) * 100)}%`
-          : load.failed ? `${load.failed} map images didn’t load, so some ground may look soft. Reload to try again.` : ''}
+          : load.failed ? `${load.failed} map image${load.failed === 1 ? '' : 's'} didn’t load, so some ground may look soft. Reload to try again.` : ''}
       </p>
       {/* said aloud in quarters, so a screen reader isn't read every percent */}
       <p role="status" className="sr-only">{job ? `Making your video. ${STAGE[job.p.stage]}${job.p.stage === 'video' && job.p.done >= 0.25 ? `, ${Math.floor(job.p.done * 4) * 25}%` : ''}` : made ? 'Your video is ready to download.' : ''}</p>
