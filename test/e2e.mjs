@@ -110,6 +110,11 @@ for (const view of [{ name: 'desktop', width: 1400, height: 900 }, { name: 'phon
 
   // ---- preview and export
   await step('play and pause', async () => { await tap('[aria-label="Play"]'); await wait(1500); await tap('[aria-label="Pause"]'); const a = await time(); await wait(600); is(await time(), a, 'kept moving'); });
+  await step('the screen stays awake only while a video is made', async () => {
+    await page.evaluate(() => { window.__awake = []; navigator.wakeLock.request = async () => { __awake.push('on'); return { released: false, release: async function () { this.released = true; __awake.push('off'); } }; }; });
+    await loaded(); await tap('[data-make]'); is(await page.evaluate(() => __awake), ['on']);
+    await press(await button('Cancel'), 'Cancel'); await wait(300); is(await page.evaluate(() => __awake), ['on', 'off']);
+  });
   await step('making a video looks like making, not playing', async () => {
     await loaded(); await tap('[data-make]');
     const pct = () => page.$eval('[data-making] [role=progressbar]', (e) => Number(e.getAttribute('aria-valuenow')));

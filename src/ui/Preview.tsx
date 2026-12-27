@@ -9,6 +9,7 @@ import { FPS, H, W } from '../engine/math';
 import type { Project } from '../engine/project';
 import { Renderer } from '../engine/renderer';
 import { renderScore } from '../engine/score';
+import { stayAwake } from './awake';
 
 const clock = (f: number) => { const s = Math.floor(f / FPS); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const STAGE = { images: 'Getting satellite images', music: 'Writing the music', video: 'Drawing every frame', saving: 'Finishing the file' };
@@ -142,7 +143,7 @@ export const Preview: React.FC<{ project: Project; jump: Jump | null; onExportin
     const x = r.current, c = canvas.current;
     if (!x || !c || job) return;
     pause(); setFail(''); if (made) URL.revokeObjectURL(made.url); setMade(null);
-    const ctl = new AbortController(), back = frame.current;
+    const ctl = new AbortController(), back = frame.current, sleep = stayAwake();
     busy.current = true; onExporting(true); setJob({ p: { stage: 'images', done: 0 }, eta: '', ctl });
     let from = 0; // when the first frame was drawn
     try {
@@ -156,7 +157,7 @@ export const Preview: React.FC<{ project: Project; jump: Jump | null; onExportin
       setMade({ url: URL.createObjectURL(blob), file: new File([blob], name, { type: 'video/mp4' }) });
     } catch (e) {
       if (!ctl.signal.aborted) { console.error(e); setFail(e instanceof ExportError ? e.message : 'The video couldn’t be finished. Close other tabs and try again.'); }
-    } finally { busy.current = false; onExporting(false); setJob(null); seek(back); }
+    } finally { sleep(); busy.current = false; onExporting(false); setJob(null); seek(back); }
   };
   const canShare = !!made && !!navigator.canShare?.({ files: [made.file] }) && matchMedia('(pointer: coarse)').matches;
 

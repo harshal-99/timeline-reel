@@ -26,7 +26,9 @@ Runs entirely in the browser: the export is parsed, reviewed and drawn on the us
 
     SITE_URL=https://your-domain npm run build    # static files in dist/
 
-`SITE_URL` fills in the canonical link, sitemap and link-preview image. The app expects to be served from the root of its domain.
+`SITE_URL` fills in the canonical link, sitemap and link-preview image. It may include a path (`https://name.github.io/timeline-reel`), and the app is then built to live there.
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes to GitHub Pages.
 
 ## Privacy
 

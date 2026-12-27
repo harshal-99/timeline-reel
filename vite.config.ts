@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // the app may live under a path, as it does on GitHub Pages
+  base: process.env.SITE_URL ? `${new URL(process.env.SITE_URL).pathname.replace(/\/+$/, '')}/` : '/',
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { host: '127.0.0.1', port: 5199 },
