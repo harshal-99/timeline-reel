@@ -33,7 +33,8 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds an
 ## Privacy
 
 - Stops are drawn at town centres or on a coarse grid, never at a recorded point. Recorded tracks are only drawn more than 4 km from a stop.
-- The only outside requests are for satellite tiles (tiles.maps.eox.at), which reveal the regions visited. The built page's Content-Security-Policy blocks every other destination; keep it that way.
+- The page contacts two outside servers: tiles.maps.eox.at for satellite tiles, which reveal the regions visited, and GoatCounter for anonymous counts. The built page's Content-Security-Policy blocks every other destination; keep it that way.
+- `src/count.ts` lists everything that may be counted. Never add anything taken from a person's file. Counting is off unless `COUNTER_URL` is set at build time; the deploy workflow reads it from the repository variable of that name.
 - `.gitignore` excludes Timeline exports. Never commit one; tests, and the clip in `public/demo`, use the made-up traveller in `src/sample.ts`.
 
 ## Not done yet

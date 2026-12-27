@@ -9,10 +9,10 @@ const site = process.env.SITE_URL?.replace(/\/+$/, '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 // The privacy promise, enforced by the browser: this page may only talk to its own address and the
-// satellite image server. Anything else, including a compromised dependency, is refused.
+// satellite image server, plus the visit counter's one address if COUNTER_URL is set. Anything else, including a compromised dependency, is refused.
 const policy = [
   "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self' 'unsafe-inline'", "font-src 'self' data:",
-  "img-src 'self' blob: data:", "media-src 'self' blob:", "worker-src 'self' blob:", "manifest-src 'self'",
+  `img-src 'self' blob: data:${process.env.COUNTER_URL ? ` ${process.env.COUNTER_URL}` : ''}`, "media-src 'self' blob:", "worker-src 'self' blob:", "manifest-src 'self'",
   "connect-src 'self' https://tiles.maps.eox.at", "form-action 'none'", "base-uri 'none'",
 ].join('; ');
 

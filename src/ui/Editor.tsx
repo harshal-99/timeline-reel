@@ -62,7 +62,7 @@ export function Editor({ tl, gaz, name, onClose }: { tl: Timeline; gaz: Gazettee
           </header>
           <div>
             <h1 ref={top} tabIndex={-1} className="display text-4xl outline-none">Your trips</h1>
-            <p className="mt-2 flex items-start gap-2 text-sm"><Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />Everything here stays on this device. Only satellite images are downloaded.</p>
+            <p className="mt-2 flex items-start gap-2 text-sm"><Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />Your file, places and dates stay on this device. Only satellite images are downloaded.</p>
           </div>
 
           <section className="grid gap-4">

@@ -9,6 +9,7 @@ import { FPS, H, W } from '../engine/math';
 import type { Project } from '../engine/project';
 import { Renderer } from '../engine/renderer';
 import { renderScore } from '../engine/score';
+import { count } from '../count';
 import { stayAwake } from './awake';
 
 const clock = (f: number) => { const s = Math.floor(f / FPS); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -92,6 +93,9 @@ export const Preview: React.FC<{ project: Project; jump: Jump | null; onExportin
     return () => { dead = true; cancelAnimationFrame(raf); run.current?.stop(); void audio.current?.ctx.close(); audio.current = null; r.current?.dispose(); r.current = null; };
   }, [pause]);
 
+  const missing = load.done === load.total && load.failed > 0;
+  useEffect(() => { if (missing) count('images-failed'); }, [missing]);
+
   const seek = (f: number) => { frame.current = f; dirty.current = true; };
   const show = (j: Jump) => {
     const own = r.current?.track?.segs.filter((q) => q.leg.tripId === j.id) ?? [], s = own[Math.min(j.leg, own.length - 1)];
@@ -145,6 +149,7 @@ export const Preview: React.FC<{ project: Project; jump: Jump | null; onExportin
     pause(); setFail(''); if (made) URL.revokeObjectURL(made.url); setMade(null);
     const ctl = new AbortController(), back = frame.current, sleep = stayAwake();
     busy.current = true; onExporting(true); setJob({ p: { stage: 'images', done: 0 }, eta: '', ctl });
+    count('video-started');
     let from = 0; // when the first frame was drawn
     try {
       const blob = await exportVideo(x, c, { music, signal: ctl.signal, onProgress: (p) => {
@@ -155,8 +160,9 @@ export const Preview: React.FC<{ project: Project; jump: Jump | null; onExportin
       } });
       const name = `${project.title.join(' ').trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'timeline-reel'}.mp4`;
       setMade({ url: URL.createObjectURL(blob), file: new File([blob], name, { type: 'video/mp4' }) });
+      count('video-finished');
     } catch (e) {
-      if (!ctl.signal.aborted) { console.error(e); setFail(e instanceof ExportError ? e.message : 'The video couldn’t be finished. Close other tabs and try again.'); }
+      if (!ctl.signal.aborted) { count('video-failed'); console.error(e); setFail(e instanceof ExportError ? e.message : 'The video couldn’t be finished. Close other tabs and try again.'); }
     } finally { sleep(); busy.current = false; onExporting(false); setJob(null); seek(back); }
   };
   const canShare = !!made && !!navigator.canShare?.({ files: [made.file] }) && matchMedia('(pointer: coarse)').matches;

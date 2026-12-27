@@ -26,14 +26,15 @@ export const EXPORT_STEPS = {
 };
 
 export const PRIVACY = [
-  { title: 'Your timeline is never uploaded', text: 'This page opens your file on your own device and makes the video there too. There is no account, no tracking, and no server that receives your data.' },
+  { title: 'Your timeline is never uploaded', text: 'This page opens your file on your own device and makes the video there too. There is no account, no cookies, and no server that receives your timeline.' },
   { title: 'Nothing is kept', text: 'Close the tab and your timeline is gone from the page. Only map images may stay in your browser’s cache.' },
   { title: 'Your address is never shown', text: 'Stops are drawn at the centre of the nearest town. You can also hide any place, and it disappears from the whole video.' },
   { title: 'What does go online', text: 'To draw the ground, the page downloads satellite images from EOX, a map provider. Their server can see which areas were requested, but not your file, your dates or your route.' },
+  { title: 'What we count', text: 'We count visits and how many videos are started, finished or fail, using GoatCounter. It also notes your country, language, browser, system, screen size and the site you came from. Your file, places and dates are never sent.' },
 ];
 
 export const FAQ = [
-  { q: 'Is my location history uploaded anywhere?', a: 'No. Your Timeline file is read and turned into a video inside your browser. The only thing the page downloads while it works is satellite imagery for the areas in your video.' },
+  { q: 'Is my location history uploaded anywhere?', a: 'No. Your Timeline file is read and turned into a video inside your browser. The page downloads satellite imagery for the areas in your video, and counts visits and videos made without recording anything from your file.' },
   { q: 'Which Timeline files work?', a: 'The Timeline.json file exported from an iPhone or Android phone, and the older Semantic Location History files from Google Takeout.' },
   { q: 'What if it gets a trip wrong?', a: 'You can edit every trip before making the video. Change the places, dates and transport, add or remove stops, or add a trip your phone missed.' },
   { q: 'What do I get at the end?', a: 'An upright 1080 by 1920 MP4 at 60 frames a second, with or without music. That is the shape Instagram Reels, YouTube Shorts and TikTok use.' },
